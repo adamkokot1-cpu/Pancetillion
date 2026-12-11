@@ -270,7 +270,11 @@ function pick(pool, d, k, salt){
   return shuffle(pool.slice(), rng(hashStr(salt + ":" + cyc))).slice(idx * k, idx * k + k);
 }
 function dailyIds(d){
-  const v = Q.filter(q => q.kind === "victor").map(q => q.id), o = Q.filter(q => q.kind !== "victor").map(q => q.id);
+  const ds = new Date(START + d * 864e5).toISOString().slice(0, 10);
+  const fixed = (DATA.overrides || {})[ds];
+  if (fixed && fixed.every(id => byId[id])) return fixed.slice();
+  const ok = q => !q.from || q.from <= ds;
+  const v = Q.filter(q => q.kind === "victor" && ok(q)).map(q => q.id), o = Q.filter(q => q.kind !== "victor" && ok(q)).map(q => q.id);
   return shuffle([...pick(v, d, 2, "v"), ...pick(o, d, 3, "o")], rng(hashStr("day" + d)));
 }
 

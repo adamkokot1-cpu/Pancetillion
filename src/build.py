@@ -216,6 +216,75 @@ pl_q("rank31", "Name a player ranked #31–#50 on the PLL", "PLL+ player ranking
 vers = list(dict.fromkeys(canon(L["ver"]) for L in levels.values()))
 pl_q("verifiers", "Name a player who verified a level on the PLL", "Verifiers of current PLL+ levels", vers)
 
+# ---------- dodane 11.12.2026 (wieczór) ----------
+NEW_FROM = "2026-12-13"   # od tego dnia nowe pytania wchodzą do losowania
+new_ids = []
+
+def add_manual(qid, kind, text, hint, rows):
+    """rows: [(nazwa, aliasy, tier)] — punkty dla cooked rozkładane 50–65."""
+    cooked = [r for r in rows if r[2] == "cooked"]
+    ans = []
+    for n, al, t in rows:
+        p = {"raw": 10, "medium": 30, "burnt": 85, "panceta": 100}.get(t)
+        if t == "cooked":
+            j = cooked.index((n, al, t))
+            p = 50 if len(cooked) == 1 else int(round((50 + 15 * j / (len(cooked) - 1)) / 5) * 5)
+        ans.append(dict(n=n, a=al, t=t, p=p))
+    questions.append(dict(id=qid, kind=kind, q=text, h=hint, ans=ans))
+
+add_manual("pll-function", "level", "Name a function in PLL+", "Pages and tools of the PLL+ site", [
+    ("List", ["Lista", "Main list"], "raw"), ("Players", ["Leaderboard", "Ranking", "Gracze"], "raw"),
+    ("Stats", ["Statistics", "Statystyki"], "raw"), ("Home", ["Homepage", "Main page"], "raw"),
+    ("Submit a record", ["Submit", "Submit record", "Records", "Record"], "medium"), ("Packs", ["Pack", "Map packs", "Map pack"], "medium"),
+    ("Gauntlets", ["Gauntlet"], "medium"),
+    ("Enjoyment", ["Enjoyment tab", "Enjoyment page"], "cooked"), ("Roulette", ["Ruletka", "Level roulette"], "cooked"),
+    ("Awards", ["Award", "Nagrody", "Vote"], "cooked"),
+    ("IPLL", ["Impossible list", "Impossible levels list"], "burnt"), ("How it works & credits", ["About", "Credits", "How it works"], "burnt"),
+    ("Admin panel", ["Admin", "Panel", "Admin page", "Panel admina"], "panceta"),
+])
+
+PACKS = [  # od najbardziej znanych (nazwa, aliasy)
+    ("Bacon pack", ["Bacon"]), ("Color Pack", ["Color", "Colour pack"]), ("Memory pack", ["Memory"]), ("OG pack", ["OG"]),
+    ("Halloween gauntlet 2026 pack", ["Halloween", "Halloween pack", "Halloween gauntlet", "Halloween gauntlet pack"]),
+    ("Chokepoint pack", ["Chokepoint"]), ("Frost pack", ["Frost"]), ("Scapes pack", ["Scapes"]), ("Elicopter pack", ["Elicopter"]),
+    ("Eatable pack", ["Eatable"]), ("Brazilian pack", ["Brazilian", "Brazil pack"]), ("easy ahh pack", ["easy ahh", "easy pack"]),
+    ("Silent clubstep pack", ["Silent clubstep"]), ("Terrible Thumbnails pack", ["Terrible Thumbnails"]),
+    ("Wave carried pack", ["Wave carried"]), ("Consistency pack", ["Consistency"]), ("Nine circles pack", ["Nine circles", "9 circles pack"]),
+    ("OG Formers Top 1 Pack", ["OG Formers Top 1", "OG formers pack", "Former top 1 pack"]),
+    ("Circles pack II", ["Circles pack 2", "Circles II", "Circles 2"]), ("First half carried pack", ["First half carried"]),
+    ("Terrible Thumbnails pack II", ["Terrible Thumbnails II", "Terrible Thumbnails 2", "Terrible Thumbnails pack 2"]),
+    ("Horsemen of unenjoyability pack", ["Horsemen of unenjoyability", "Horsemen pack"]),
+    ("First half carried pack II", ["First half carried II", "First half carried 2", "First half carried pack 2"]),
+    ("Ending carried pack", ["Ending carried"]),
+]
+add("map-pack", "level", "Name a map pack on PLL+", "From the Packs page on PLL+", [dict(n=n, a=a) for n, a in PACKS],
+    [len(PACKS) - i for i in range(len(PACKS))])
+
+# Enjoyment (średnia ocen z zakładki Enjoyment na PLL+, 11.12.2026; levele bez ocen pominięte)
+ENJOY = {"NULLCETA": 1, "Absolute Zero": 5.5, "Baconscapes": 4.5, "Pancetacide": 0.17, "BLT Sandwitch Finale": 8, "Ladis Washerum": 4,
+    "Diet Coke Challenge": 7.43, "Panceta Chokepoint": 1.33, "Bacon Laboratory": 0.7, "Winter Snowstorm": 6.78, "Laser Panceta": 4.5,
+    "PLACE MONTAGEM BACON": 3, "Bacon Wave": 3.75, "Silent Pancetastep": 2.75, "Frozen Lair": 2, "Baconian Cipher": 7.83,
+    "Back To The Start": 8.67, "Stockbrot": 9.2, "Raw Bacon": 3.5, "Makkaroni": 4, "Panceta Garbage": 2.33, "Montagem Bacon": 8,
+    "Panceta Journey": 5.33, "wavy panceta": 0, "shippend": 1.7, "Last Panceta": 1.5, "First Panceta": 8, "VIP": 3, "evil panceta": 9.3,
+    "Abbysal Anarchy": 5.5, "bacon like panceta": 8.75, "HiImNotAaron": 5, "Jumping panceta": 6, "Rainbow Panceta": 6.95,
+    "Pancetaball": 3, "Defeated Panceta": 6, "Panceta Circles": 6, "panceta madness": 2.95, "FINAL PANCETA": 2.5, "PancetasRatio": 10,
+    "Purple Panceta": 2.6, "Pancetavernus": 7.4, "Burnt Panceta": 2, "Gluttony": 6.77, "Pancetastep": 4.15, "PancetaCaotica": 8.05,
+    "Red Panceta": 2.6, "Panceta River": 8.6, "Panceta Fun Wave": 1.2, "Panceta Lofi Tunes": 4.6, "Bacondestruction": 5.9,
+    "Pancetas Happy Day": 9.25, "Polyester UFO": 5.6, "PANCETA SPACE": 0.75, "Brown Panceta": 8.3, "PancetaTray": 6.7,
+    "FREE PANCETA": 9.2, "easiest pll level": 5.95, "Panceta Lofi Tunes 2": 5.53, "Panceta chokepoint 2": 0.2, "Desolate Mind": 3.85,
+    "BaconOnTheDanceFloor": 9.25, "POTAL PANCETA": 3, "bart Panceta 67": 7.5, "Baconopolis": 7.33, "bacon chopped chud": 6.5,
+    "SUPPLICIUM": 7.5, "The Iron Skillet": 8, "Polyester Swing": 9.8, "Shamrock Panceta": 7.47, "Panceta Factory": 3.57,
+    "Panreta": 8.35, "Bacon Finesse Cult": 9.45, "panceta asbestos": 0.55, "Wendy's baconator": 5, "Panceta Lights": 5}
+assert all(n in levels for n in ENJOY), [n for n in ENJOY if n not in levels]
+lv_q("enjoy-high", "Name a level with enjoyment higher than 7", "Average on the PLL+ Enjoyment tab", [n for n, v in ENJOY.items() if v > 7])
+lv_q("enjoy-low", "Name a level with enjoyment lower than 4", "Average on the PLL+ Enjoyment tab", [n for n, v in ENJOY.items() if v < 4])
+lv_q("victors-under5", "Name a level with fewer than 5 victors", "Completions on PLL+ (0–4)", [n for n, L in levels.items() if L["comp"] < 5])
+for qid in ("pll-function", "map-pack", "enjoy-high", "enjoy-low", "victors-under5"):
+    next(q for q in questions if q["id"] == qid)["from"] = NEW_FROM
+
+# Ręcznie ustawione dni (pozostałe 3 pytania 12.12 zostają takie, jak wylosowała gra)
+OVERRIDES = {"2026-12-12": ["pll-function", "v-finalpanceta", "raised5", "v-pencetaspace2", "map-pack"]}
+
 # countries
 from collections import Counter
 cc = Counter(p["cc"] for p in players.values() if p["cc"])
@@ -231,10 +300,11 @@ known = [level_entry(n) for n in levels] + [player_entry(p["name"]) for p in pla
 for extra in ["greatcha00s", "avrzinho", "ramblexz", "batmanpanceta", "zStucc", "tung", "elicopter", "Pan_Quesito"]:
     known.append(dict(n=extra, a=[]))
 
-out = dict(questions=questions, known=known)
+assert all(i in {q["id"] for q in questions} for ids in OVERRIDES.values() for i in ids)
+out = dict(questions=questions, known=known, overrides=OVERRIDES)
 json.dump(out, open(os.path.join(HERE, "questions.json"), "w"), ensure_ascii=False)
 
-for q in questions[-25:]:
+for q in [q for q in questions if q.get('from')]:
     print(f"\n[{q['id']}] {q['q']}  ({len(q['ans'])})")
     for t in ["raw", "medium", "cooked", "burnt", "panceta"]:
         xs = [f"{a['n']}({a['p']})" for a in q["ans"] if a["t"] == t]
