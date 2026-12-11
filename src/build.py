@@ -193,6 +193,29 @@ pl_q("larp", "Name a [LARP] member on the PLL", "Clan tag [LARP] in the player r
 pl_q("fred", "Name a [FRED] member on the PLL", "Clan tag [FRED] in the player ranking", [p["name"] for p in players.values() if p["name"].startswith("[FRED]")])
 pl_q("rank16", "Name a player ranked #16–#30 on the PLL", "PLL+ player ranking", [p["name"] for p in sorted(players.values(), key=lambda p: p["rank"]) if 16 <= p["rank"] <= 30])
 
+# ---------- dodane 11.12.2026 ----------
+for tid, tname, tcat in [(26,"Short","format"),(12,"Visibility","style"),(1,"Overall","style"),(25,"Mini Wave","gamemode"),(31,"Solo","format")]:
+    lv_q("tag-" + norm(tname), f"Name a level tagged {tname}", f"{tcat.capitalize()} tags on PLL+", tagged(tid))
+
+def verified_by(who):
+    return [n for n, L in levels.items() if L["ver"].lower() == who.lower()]
+lv_q("ver-elicopter", "Name a level verified by elicopter26", "Verifier: [LARP] elicopter26", verified_by("elicopter26"))
+lv_q("ver-gdarisu", "Name a level verified by gdarisu", "Verifier: gdarisu", verified_by("gdarisu"))
+lv_q("ver-purple", "Name a level verified by purplemodder", "Verifier: [LARP] purplemodder", verified_by("purplemodder"))
+lv_q("cre-s0datung", "Name a level made by s0datung", "s0datung among the creators", made_by("s0datung"))
+lv_q("collab", "Name a level made by more than one creator", "2+ creators listed on PLL+", [n for n, L in levels.items() if len(L["creators"]) > 1])
+lv_q("victors20", "Name a level with at least 20 victors", "Completions on PLL+", [n for n, L in levels.items() if L["comp"] >= 20])
+lv_q("unbeaten", "Name a level nobody has beaten on PLL+", "0 completions recorded", [n for n, L in levels.items() if L["comp"] == 0])
+lv_q("number-name", "Name a level with a number in its name", "Digits or Roman numerals count", [n for n in levels if re.search(r"\d", n) or re.search(r"\bII\b", n)])
+lv_q("caps-name", "Name a level whose name is in ALL CAPS", "Exactly as written on PLL+", [n for n in levels if re.search(r"[A-Z]", n) and n == n.upper() and len(n) >= 3])
+lv_q("panceta-name", "Name a level with “Panceta” in its name", "Any level on PLL+", [n for n in levels if "panceta" in n.lower()])
+
+for cc_, cname in [("IT", "an Italian"), ("DE", "a German"), ("NL", "a Dutch"), ("GB", "a British")]:
+    pl_q("cc-" + cc_.lower(), f"Name {cname} player on the PLL", f"{cc_} flag in the PLL+ player ranking", [p["name"] for p in players.values() if p["cc"] == cc_])
+pl_q("rank31", "Name a player ranked #31–#50 on the PLL", "PLL+ player ranking", [p["name"] for p in sorted(players.values(), key=lambda p: p["rank"]) if 31 <= p["rank"] <= 50])
+vers = list(dict.fromkeys(canon(L["ver"]) for L in levels.values()))
+pl_q("verifiers", "Name a player who verified a level on the PLL", "Verifiers of current PLL+ levels", vers)
+
 # countries
 from collections import Counter
 cc = Counter(p["cc"] for p in players.values() if p["cc"])
@@ -211,7 +234,7 @@ for extra in ["greatcha00s", "avrzinho", "ramblexz", "batmanpanceta", "zStucc", 
 out = dict(questions=questions, known=known)
 json.dump(out, open(os.path.join(HERE, "questions.json"), "w"), ensure_ascii=False)
 
-for q in questions[-40:]:
+for q in questions[-25:]:
     print(f"\n[{q['id']}] {q['q']}  ({len(q['ans'])})")
     for t in ["raw", "medium", "cooked", "burnt", "panceta"]:
         xs = [f"{a['n']}({a['p']})" for a in q["ans"] if a["t"] == t]

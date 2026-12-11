@@ -272,3 +272,27 @@ COUNTRIES = {
     "GR": ("Greece", ["Grecja"]), "FI": ("Finland", ["Finlandia"]), "AT": ("Austria", ["Austria"]), "PH": ("Philippines", ["Filipiny"]),
     "CY": ("Cyprus", ["Cypr"]), "FM": ("Micronesia", ["Mikronezja"]), "YE": ("Yemen", ["Jemen"]),
 }
+
+# Dodane 11.12.2026
+VICTORS.update({
+    "Pancetavernus": ["[LARP] purplemodder", "[FRED] derf", "[FRED] zim", "[LARP] viclegoat", "mommyiwantmilk", "piqquxx", "swi", "aldagg", "VegasZ", "ace.3", "Alvs", "biziogames", "[LARP] pancetaxd", "gdarisu", "playboicarti", "Capro", "chipychips", "VoidSourz", "s0datung", "River"],
+    "Panceta Lofi Tunes": ["[LARP] elicopter26", "[LARP] viclegoat", "FelixFV", "Maoslo", "[FRED] zim", "mommyiwantmilk", "typeable", "davidthegoat", "aldagg", "[FRED] derf", "chebugd", "jeebus", "swi", "VegasZ", "sué", "ace.3", "tungtungwadapotluck4", "gdarisu", "[LUV] Batman", "playboicarti", "VoidSourz", "River"],
+    "SQUECETA": ["chebugd", "[LARP] viclegoat", "FelixFV", "Vertrex", "Maoslo", "[FRED] zim", "River", "biziogames", "dashexpl", "[FRED] solamander", "[SFG] caggybearbear", "lol477446", "davidthegoat", "swi", "aldagg", "[FRED] derf", "jeebus", "sué", "VegasZ", "ace.3", "playboicarti", "[LUV] Batman"],
+    "easiest pll level": ["[LARP] nabamoy", "[LARP] viclegoat", "itsmos", "FelixFV", "lol477446", "noir", "[FRED] solamander", "[SFG] caggybearbear", "[LARP] purplemodder", "dashexpl", "biziogames", "typeable", "[FRED] zim", "peilikan", "davidthegoat", "chebugd", "swi", "aldagg", "[FRED] derf", "jeebus", "Alvs", "ace.3", "sué", "VegasZ", "jns00", "mrfranky", "[LARP] crazyaxa", "[FRED] Kiwi", "67deimos67", "bhkris", "plevii", "leoleo", "[LUV] Batman", "[LARP] Limbo1985", "playboicarti", "River", "gdarisu", "axaluck", "GDcarrot"],
+    "Panceta Lofi Tunes 2": ["[LARP] elicopter26", "itsmos", "FelixFV", "[LARP] viclegoat", "dashexpl", "biziogames", "[FRED] zim", "peilikan", "davidthegoat", "[LARP] oshawott", "swi", "aldagg", "chebugd", "[FRED] derf", "jeebus", "[SFG] caggybearbear", "[LARP] purplemodder", "Alvs", "ace.3", "sué", "VegasZ", "jns00", "mrfranky", "wizardboyy", "ioannis20137", "[LARP] crazyaxa", "[FRED] Kiwi", "67deimos67", "bhkris", "tungtungwadapotluck4", "leoleo", "[LUV] Batman", "playboicarti", "[LARP] Limbo1985", "ismail", "River", "xtrailchara", "gdarisu", "axaluck", "s0datung", "GDcarrot"],
+    "Polyester UFO": ["s0datung", "swi", "[FRED] zim", "jeebus", "aldagg", "davidthegoat", "[SFG] caggybearbear", "[LARP] viclegoat", "[FRED] derf", "ace.3", "sué", "biziogames", "chebugd", "playboicarti", "[LARP] Limbo1985", "[LARP] purplemodder", "River"],
+    "Panceta Fun Wave": ["peilikan", "[LARP] viclegoat", "swi", "piqquxx", "aldagg", "[FRED] zim", "VegasZ", "ace.3", "[FRED] derf", "sué", "biziogames", "[LUV] Batman", "playboicarti", "chipychips", "River", "s0datung"],
+    "Panceta is Real": ["[LARP] pancetaxd", "[LARP] viclegoat", "Maoslo", "River", "[FRED] zim", "noir", "davidthegoat", "swi", "bugenthusiast", "aldagg", "jeebus", "[FRED] derf", "ace.3", "playboicarti", "chipychips"],
+    "Panz Challenge": ["[LARP] pancetaxd", "[LARP] viclegoat", "Maoslo", "[FRED] solamander", "[FRED] zim", "davidthegoat", "aldagg", "swi", "[FRED] derf", "jeebus", "sué", "ace.3", "playboicarti", "s0datung", "River"],
+    "PancetaCaotica": ["criticool", "swi", "VegasZ", "biziogames", "ace.3", "dashexpl", "wizardboyy", "[LARP] purplemodder", "gdarisu", "playboicarti", "itsmos", "dyuttal", "chipychips", "[LARP] viclegoat", "River"],
+    "Red Panceta": ["biziogames", "swi", "[FRED] derf", "piqquxx", "[FRED] zim", "aldagg", "davidthegoat", "[LARP] viclegoat", "sué", "ace.3", "playboicarti", "chipychips", "River", "[LUV] Batman"],
+    "b4 bacon 3": ["swi", "ace.3", "chebugd", "wizardboyy", "[LARP] crazyaxa", "[LARP] purplemodder", "[LARP] viclegoat", "biziogames", "gdarisu", "[LUV] Batman", "playboicarti", "chipychips", "[FRED] zim", "River"],
+    "Burnt Panceta": ["earth1234", "[LARP] viclegoat", "davidthegoat", "[FRED] zim", "aldagg", "[FRED] derf", "jeebus", "swi", "ace.3", "playboicarti", "chipychips", "River"],
+    "Pancetas Happy Day": ["swi", "ace.3", "dashexpl", "[LARP] crazyaxa", "chebugd", "[LARP] viclegoat", "gdarisu", "biziogames", "[LUV] Batman", "playboicarti", "River", "xtrailchara", "axaluck", "[LARP] purplemodder", "[LARP] Limbo1985"],
+    "PancetaTray": ["[LARP] crazyaxa", "ace.3", "weluvutecca", "[LARP] purplemodder", "itsmos", "biziogames", "playboicarti", "swi", "[LARP] viclegoat", "River", "[LUV] Batman", "axaluck", "nexiwww", "s0datung", "GDcarrot"],
+    "FREE PANCETA": ["[LARP] crazyaxa", "[LUV] Batman", "ace.3", "swi", "playboicarti", "[LARP] purplemodder", "biziogames", "[LARP] viclegoat", "River", "gdarisu", "axaluck", "Alvs", "[LARP] Limbo1985", "[FRED] derf", "GDcarrot"],
+    "Panceta River": ["[LARP] purplemodder", "[LARP] viclegoat", "ace.3", "VegasZ", "swi", "s0datung", "playboicarti", "biziogames", "chipychips", "gdarisu", "River"],
+    "MACETA": ["[LARP] nabamoy", "ace.3", "swi", "[LARP] viclegoat", "chebugd", "playboicarti", "biziogames", "[LARP] purplemodder", "[LUV] Batman", "River"],
+    "Abbysal Anarchy": ["[SFG] caggybearbear", "swi", "[LARP] viclegoat", "[FRED] derf", "ace.3", "playboicarti", "[FRED] zim"],
+    "PLACE MONTAGEM BACON": ["[FRED] zim", "ace.3", "[LARP] viclegoat", "swi", "playboicarti"],
+})
